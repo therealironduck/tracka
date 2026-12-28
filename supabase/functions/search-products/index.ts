@@ -37,6 +37,7 @@ export default {
       });
       if (!response.ok) throw new Error(`Product API responded with ${response.status}`);
       const { products } = await response.json();
+      if (!Array.isArray(products)) throw new Error("Product API responded without products");
       return Response.json({ products });
     } catch (error) {
       // Details stay in the function's logs, because they can contain the address of the API.

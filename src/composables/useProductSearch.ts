@@ -2,6 +2,9 @@ import { readonly, ref, shallowReadonly, shallowRef } from "vue";
 
 import { supabase } from "../supabase";
 
+// Longer than the timeout in the Edge Function, so that its answer still arrives.
+const TIMEOUT = 15_000;
+
 /** The fields the app uses. docs/search-api.md lists all of them. */
 export interface Product {
   code: string;
@@ -30,7 +33,7 @@ export function useProductSearch() {
     products.value = null;
     const { data, error: searchError } = await supabase.functions.invoke<{ products: Product[] }>(
       "search-products",
-      { body: { query } },
+      { body: { query }, timeout: TIMEOUT },
     );
     if (searchError || !data) {
       console.error(searchError);
