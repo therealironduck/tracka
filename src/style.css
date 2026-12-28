@@ -3,6 +3,9 @@
   --bg: light-dark(#f6f8f6, #111512);
   --text: light-dark(#17201a, #eef3ef);
   --muted: light-dark(#5a665d, #a0aca3);
+  --surface: light-dark(#ffffff, #1b211d);
+  --border: light-dark(#c3ccc5, #3d4840);
+  --error: light-dark(#b42318, #ff9b8f);
 
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -18,4 +21,57 @@
 
 body {
   margin: 0;
+}
+
+main {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+h1 {
+  margin: 1.25rem 0 0.25rem;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--muted);
+}
+
+button:focus-visible {
+  outline: 2px solid #15803d;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error {
+  margin-top: 1rem;
+  color: var(--error);
 }
