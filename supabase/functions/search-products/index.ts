@@ -4,7 +4,7 @@ const TIMEOUT = 10_000;
 const LIMIT = 20;
 
 /**
- * Passes a product search on to the product API (docs/search-api.md), so that its address and token
+ * Passes a product search on to the product API, so that its address and token
  * stay out of the public app. Only signed-in users get through.
  */
 export default {

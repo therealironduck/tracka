@@ -5,7 +5,7 @@ import { supabase } from "../supabase";
 // Longer than the timeout in the Edge Function, so that its answer still arrives.
 const TIMEOUT = 15_000;
 
-/** The fields the app uses. docs/search-api.md lists all of them. */
+/** The fields the app uses. The product API returns more. */
 export interface Product {
   code: string;
   product_name: string;

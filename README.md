@@ -23,5 +23,5 @@ The app expects to be served from the root of a domain, so Pages needs a custom 
 The search calls the Supabase Edge Function in `supabase/functions/search-products`, which is deployed separately.
 It needs two secrets, set in the Supabase dashboard under Edge Functions → Secrets:
 
-- `PRODUCT_API_URL`: base URL of the [product search API](docs/search-api.md), reachable from the internet
+- `PRODUCT_API_URL`: base URL of the product search API, reachable from the internet
 - `PRODUCT_API_TOKEN`: its bearer token
