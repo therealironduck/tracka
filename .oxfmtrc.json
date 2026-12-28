@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": ["resources/games/**"],
+  "sortTailwindcss": {
+    "stylesheet": "./src/style.css"
+  },
   "sortImports": {
     "groups": [
       "type-import",

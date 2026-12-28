@@ -1,6 +1,6 @@
 # Tracka
 
-A simple calorie tracker, installable as a PWA. Built with Vite, Vue 3 and TypeScript.
+A simple calorie tracker, installable as a PWA. Built with Vite, Vue 3, TypeScript and Tailwind CSS.
 
 ```bash
 bun install
