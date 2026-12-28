@@ -1,6 +1,16 @@
 <script setup lang="ts">
+import { useDay } from "./composables/useDay";
+
+const { goToToday } = useDay();
+
 const links = [
-  { to: "/", label: "Today", icon: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" },
+  {
+    to: "/",
+    label: "Today",
+    icon: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    // The selected day is not part of the route, so the link alone would keep showing it.
+    onClick: goToToday,
+  },
   {
     to: "/settings",
     label: "Settings",
@@ -25,6 +35,7 @@ const links = [
         :key="link.to"
         :to="link.to"
         class="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium text-stone-600 hover:text-stone-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber-600 aria-[current=page]:text-amber-700 md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:text-base md:aria-[current=page]:bg-amber-50 dark:text-stone-400 dark:hover:text-stone-100 dark:aria-[current=page]:text-amber-400 dark:md:aria-[current=page]:bg-amber-950"
+        @click="link.onClick?.()"
       >
         <svg
           viewBox="0 0 24 24"
