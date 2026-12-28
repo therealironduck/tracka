@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { signInAsTestUser } from "./auth";
+import { useTestSignIn } from "./composables/useTestSignIn";
+
+const { error, signIn } = useTestSignIn();
 </script>
 
 <template>
-  <button type="button" @click="signInAsTestUser">Sign in as test user</button>
+  <button type="button" @click="signIn">Sign in as test user</button>
+  <p v-if="error" class="error" role="alert">{{ error }}</p>
 </template>
 
 <style scoped>

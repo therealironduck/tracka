@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted, onUnmounted, ref } from "vue";
 
-import { authError, signInWithGoogle } from "./auth";
+import { useAuth } from "./composables/useAuth";
+
+const { error, signInWithGoogle } = useAuth();
 
 // The dynamic import keeps the whole component out of builds.
 const TestSignIn = import.meta.env.DEV
@@ -54,7 +56,7 @@ onUnmounted(() => window.removeEventListener("pageshow", reset));
 
     <component :is="TestSignIn" v-if="TestSignIn" />
 
-    <p v-if="authError" class="error" role="alert">{{ authError }}</p>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
   </main>
 </template>
 
