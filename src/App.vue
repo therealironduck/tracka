@@ -2,6 +2,7 @@
 import AppLayout from "./AppLayout.vue";
 import { useAuth } from "./composables/useAuth";
 import LoginScreen from "./LoginScreen.vue";
+import UpdatePrompt from "./UpdatePrompt.vue";
 
 const { user } = useAuth();
 </script>
@@ -9,4 +10,5 @@ const { user } = useAuth();
 <template>
   <AppLayout v-if="user" />
   <LoginScreen v-else />
+  <UpdatePrompt />
 </template>
