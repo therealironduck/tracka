@@ -1,0 +1,16 @@
+# Tracka
+
+A simple calorie tracker, installable as a PWA. Built with Vite, Vue 3 and TypeScript.
+
+```bash
+bun install
+bun run dev       # dev server (no service worker)
+bun run build     # type-check and build to dist/
+bun run preview   # serve the build, including the service worker
+bun run icons     # regenerate the PNG/ICO icons from public/logo.svg
+```
+
+## Deployment
+
+Every push to `main` is built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
+The app expects to be served from the root of a domain, so Pages needs a custom domain.
