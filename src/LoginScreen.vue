@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted, onUnmounted, ref } from "vue";
 
+import BaseButton from "./BaseButton.vue";
 import { useAuth } from "./composables/useAuth";
 
 const { error, signInWithGoogle } = useAuth();
@@ -27,12 +28,14 @@ onUnmounted(() => window.removeEventListener("pageshow", reset));
 </script>
 
 <template>
-  <main>
+  <main
+    class="flex min-h-dvh flex-col items-center justify-center px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center"
+  >
     <img src="/logo.svg" alt="" width="96" height="96" />
-    <h1>Tracka</h1>
-    <p>A simple calorie tracker.</p>
+    <h1 class="mt-5 mb-1 text-3xl font-bold">Tracka</h1>
+    <p class="text-stone-600 dark:text-stone-400">A simple calorie tracker.</p>
 
-    <button type="button" :disabled="redirecting" @click="signIn">
+    <BaseButton class="mt-8" :disabled="redirecting" @click="signIn">
       <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
         <path
           fill="#EA4335"
@@ -52,17 +55,10 @@ onUnmounted(() => window.removeEventListener("pageshow", reset));
         />
       </svg>
       Sign in with Google
-    </button>
+    </BaseButton>
 
     <component :is="TestSignIn" v-if="TestSignIn" />
 
-    <p v-if="error" class="error" role="alert">{{ error }}</p>
+    <p v-if="error" class="mt-4 text-red-700 dark:text-red-300" role="alert">{{ error }}</p>
   </main>
 </template>
-
-<style scoped>
-button {
-  margin-top: 2rem;
-  gap: 0.75rem;
-}
-</style>

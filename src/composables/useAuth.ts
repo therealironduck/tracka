@@ -7,37 +7,31 @@ import { supabase } from "../supabase";
 
 // Outside the composable, so that all components share the same state.
 const user = shallowRef<User | null>(null);
-const ready = ref(false);
 const error = ref("");
 
-/** Call once at startup, before the app is mounted. */
+/** Call once at startup and wait for it before mounting the app. */
 async function init() {
   supabase.auth.onAuthStateChange((event, session) => {
     user.value = session?.user ?? null;
     if (event === "SIGNED_IN") error.value = "";
   });
 
-  try {
-    const { error: initError } = await supabase.auth.initialize();
-    if (initError) {
-      console.error(initError);
-      // New sign-ups are turned off in Supabase, so unknown Google accounts end up here.
-      // Despite its name, the library uses this error class for every failed redirect.
-      const noAccess =
-        isAuthImplicitGrantRedirectError(initError) &&
-        initError.details?.code === "signup_disabled";
-      error.value = noAccess
-        ? "This account doesn't have access to Tracka."
-        : "Sign-in failed. Please try again.";
-      // Drop the error parameters so a reload doesn't show the message again.
-      history.replaceState(null, "", location.pathname);
-    }
-
-    const { data } = await supabase.auth.getSession();
-    user.value = data.session?.user ?? null;
-  } finally {
-    ready.value = true;
+  const { error: initError } = await supabase.auth.initialize();
+  if (initError) {
+    console.error(initError);
+    // New sign-ups are turned off in Supabase, so unknown Google accounts end up here.
+    // Despite its name, the library uses this error class for every failed redirect.
+    const noAccess =
+      isAuthImplicitGrantRedirectError(initError) && initError.details?.code === "signup_disabled";
+    error.value = noAccess
+      ? "This account doesn't have access to Tracka."
+      : "Sign-in failed. Please try again.";
+    // Drop the error parameters so a reload doesn't show the message again.
+    history.replaceState(null, "", location.pathname);
   }
+
+  const { data } = await supabase.auth.getSession();
+  user.value = data.session?.user ?? null;
 }
 
 /** Leaves the page for Google. Returns false if that didn't work. */
@@ -68,8 +62,6 @@ async function signOut() {
 export function useAuth() {
   return {
     user: shallowReadonly(user),
-    /** False until the stored session, or the one from Google's redirect, has been read. */
-    ready: readonly(ready),
     error: readonly(error),
     init,
     signInWithGoogle,
