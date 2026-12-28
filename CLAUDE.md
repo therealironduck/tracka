@@ -13,11 +13,11 @@ Tracka is a simple personal calorie tracker, live at https://tracka.jkniest.de. 
 
 ## Status
 
-Done: Vite + Vue 3 + TypeScript shell with a placeholder start page and logo, PWA setup, automatic deployment, oxlint and oxfmt, a workflow that runs lint, format check and build on every pull request. There are no tests yet.
+Done: Vite + Vue 3 + TypeScript shell with a placeholder start page and logo, PWA setup, automatic deployment, oxlint and oxfmt, a workflow that runs lint, format check and build on every pull request, Supabase project (`cpwmauucvvhuwyqkahov`, Frankfurt) with a Google-only login screen. There are no tests yet.
 
 Next, in this order:
 
-1. Supabase with Google login: login screen, database tables, row-level security. The Supabase project and the Google OAuth client still have to be created by the user.
+1. Database tables with row-level security
 2. Food logging and the barcode scanner
 
 ## Commands
@@ -39,6 +39,9 @@ PWA behaviour (install, offline, updates) can only be tested with `build` + `pre
 ## Architecture
 
 - **No backend of our own.** The app is a static site, and the browser is meant to talk to Supabase directly. The repo and the shipped code are public, so only the Supabase URL and publishable key may appear in them. Row-level security on every table is what protects the data. The `service_role`/secret key and the Google client secret never belong here.
+- **Composables.** Shared state and logic live in composables in `src/composables/` (`useX()`), not in loose exported functions.
+- **Auth.** `src/supabase.ts` holds the client, `useAuth()` the shared session state and the sign-in/sign-out functions. `App.vue` shows `LoginScreen.vue` until a user is signed in. New sign-ups are turned off in the Supabase dashboard, so only existing accounts can sign in. Redirect URLs must match the allow list there exactly, including the missing trailing slash.
+- **Test user.** The dev server shows a "Sign in as test user" button that uses the credentials from the git-ignored `.env` (see `.env.example`). The user lives in the real Supabase project, next to the real data. The code (`TestSignIn.vue`, `useTestSignIn()`) must stay behind `import.meta.env.DEV`, so that builds never contain the credentials.
 - **PWA.** `vite-plugin-pwa` generates the manifest and service worker from `vite.config.ts`. `registerType: 'autoUpdate'` means open tabs reload by themselves after a new deploy, which can discard unsaved form input.
 - **Icons.** The files in `public/` other than `logo.svg` are generated and committed. The brand green `#15803d` is repeated in `public/logo.svg`, `pwa-assets.config.ts`, `vite.config.ts` and `index.html`.
 - **Deployment.** Every push to `main` goes live through `.github/workflows/deploy.yml` (GitHub Pages). The app is built for the root of the domain, so `therealironduck.github.io/tracka/` is not a working address.
