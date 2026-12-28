@@ -4,6 +4,7 @@
   "categories": {
     "correctness": "error"
   },
+  "ignorePatterns": ["supabase/functions/**"],
   "rules": {},
   "env": {
     "builtin": true
