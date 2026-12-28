@@ -13,12 +13,12 @@ Tracka is a simple personal calorie tracker, live at https://tracka.jkniest.de. 
 
 ## Status
 
-Done: Vite + Vue 3 + TypeScript shell with a logo and a basic layout for signed-in users (Today and Settings pages, Today still empty), PWA setup, automatic deployment, oxlint and oxfmt, a workflow that runs lint, format check and build on every pull request, Supabase project (`cpwmauucvvhuwyqkahov`, Frankfurt) with a Google-only login screen. There are no tests yet.
+Done: Vite + Vue 3 + TypeScript shell with a logo and a basic layout for signed-in users (Today, Search and Settings pages, Today still empty), a product search that only shows results, PWA setup, automatic deployment, oxlint and oxfmt, a workflow that runs lint, format check and build on every pull request, Supabase project (`cpwmauucvvhuwyqkahov`, Frankfurt) with a Google-only login screen. There are no tests yet.
 
 Next, in this order:
 
 1. Database tables with row-level security
-2. Food logging and the barcode scanner
+2. Food logging (from the search results) and the barcode scanner
 
 ## Commands
 
@@ -38,10 +38,12 @@ PWA behaviour (install, offline, updates) can only be tested with `build` + `pre
 
 ## Architecture
 
-- **No backend of our own.** The app is a static site, and the browser is meant to talk to Supabase directly. The repo and the shipped code are public, so only the Supabase URL and publishable key may appear in them. Row-level security on every table is what protects the data. The `service_role`/secret key and the Google client secret never belong here.
+- **No server of our own for the app.** The app is a static site, and the browser talks to Supabase directly. Only calls that need a secret go through a Supabase Edge Function. The repo and the shipped code are public, so only the Supabase URL and publishable key may appear in them. Row-level security on every table is what protects the data. The `service_role`/secret key and the Google client secret never belong here.
 - **Composables.** Shared state and logic live in composables in `src/composables/` (`useX()`), not in loose exported functions.
 - **Auth.** `src/supabase.ts` holds the client, `useAuth()` the shared session state and the sign-in/sign-out functions. `App.vue` shows `LoginScreen.vue` until a user is signed in, then `AppLayout.vue`. New sign-ups are turned off in the Supabase dashboard, so only existing accounts can sign in. Redirect URLs must match the allow list there exactly, including the missing trailing slash.
 - **Test user.** The dev server shows a "Sign in as test user" button that uses the credentials from the git-ignored `.env` (see `.env.example`). The user lives in the real Supabase project, next to the real data. The code (`TestSignIn.vue`, `useTestSignIn()`) must stay behind `import.meta.env.DEV`, so that builds never contain the credentials.
+- **Product search.** `useProductSearch()` calls the Edge Function `supabase/functions/search-products/`, which passes the query on to the product API (`docs/search-api.md`). It exists to hide that API's address and token, which are the function secrets `PRODUCT_API_URL` and `PRODUCT_API_TOKEN` in Supabase, and it only accepts signed-in users.
+- **Edge Functions.** They run on Deno, so oxlint and the build skip `supabase/functions/`. Check them with `deno check`. The deploy workflow only publishes the app, so functions have to be deployed to Supabase separately.
 - **Styling.** Tailwind CSS 4 through `@tailwindcss/vite`, with utility classes in the templates. `amber` is the main color, `stone` the neutral one, and `dark:` follows the system setting. `src/style.css` only imports Tailwind and is where a `@theme` would go. oxfmt sorts the classes.
 - **Layout and routes.** `AppLayout.vue` holds the navigation (tab bar at the bottom on phones, sidebar from `md` up) and shows the current page from `src/pages/`. Routes are in `src/router.ts` and use hash URLs. `main.ts` installs the router only after `init()`, because the router changes the URL that Supabase reads after the Google redirect.
 - **Type-checking.** TypeScript 7 checks `.vue` files itself through `@vue/content-mapper`, which replaces `vue-tsc`. It is still an alpha, so its version is pinned exactly. `tsc` only runs it with `--runExternalCode`. The mapper is configured in `tsconfig.vue.json`, which only the build uses, because oxlint reads `tsconfig.app.json` and does not support content mappers yet.
@@ -52,4 +54,4 @@ PWA behaviour (install, offline, updates) can only be tested with `build` + `pre
 ## Constraints for planned features
 
 - Safari on iPhone lacks the native `BarcodeDetector` API, so the scanner needs a library. The camera requires HTTPS (or localhost).
-- Open Food Facts is the suggested source for product data by barcode. This is not decided yet.
+- Product data comes from the product API, which indexes Open Food Facts and also finds products by barcode.

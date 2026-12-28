@@ -1,0 +1,4 @@
+project_id = "cpwmauucvvhuwyqkahov"
+
+[functions.search-products]
+verify_jwt = true
