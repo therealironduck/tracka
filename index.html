@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="en" class="touch-manipulation scheme-light-dark has-[dialog[open]]:overflow-hidden">
+<html
+  lang="en"
+  class="touch-pan-x touch-pan-y scheme-light-dark has-[dialog[open]]:overflow-hidden"
+>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- No zooming, like in a native app. Safari ignores user-scalable, so <html> also sets touch-action. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <meta name="description" content="A simple calorie tracker" />
     <meta name="theme-color" content="#e17100" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
