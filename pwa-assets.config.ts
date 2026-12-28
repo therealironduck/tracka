@@ -1,7 +1,7 @@
-import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config'
+import { defineConfig, minimal2023Preset } from "@vite-pwa/assets-generator/config";
 
 // The logo fills its canvas, so the opaque icons only need matching corners.
-const opaque = { padding: 0, resizeOptions: { background: '#15803d' } }
+const opaque = { padding: 0, resizeOptions: { background: "#15803d" } };
 
 export default defineConfig({
   preset: {
@@ -10,5 +10,5 @@ export default defineConfig({
     maskable: { ...minimal2023Preset.maskable, ...opaque },
     apple: { ...minimal2023Preset.apple, ...opaque },
   },
-  images: ['public/logo.svg'],
-})
+  images: ["public/logo.svg"],
+});
