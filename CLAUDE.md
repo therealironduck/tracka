@@ -27,7 +27,7 @@ Use bun, not npm. The version is pinned through `packageManager` in `package.jso
 ```bash
 bun install
 bun run dev       # dev server on :5173, without a service worker
-bun run build     # type-check (vue-tsc) and build to dist/
+bun run build     # type-check (tsc) and build to dist/
 bun run preview   # serve the build on :4173, including the service worker
 bun run icons     # regenerate the PNG/ICO icons from public/logo.svg
 bun run lint      # oxlint, including type-aware rules (lint:fix applies fixes)
@@ -42,6 +42,7 @@ PWA behaviour (install, offline, updates) can only be tested with `build` + `pre
 - **Composables.** Shared state and logic live in composables in `src/composables/` (`useX()`), not in loose exported functions.
 - **Auth.** `src/supabase.ts` holds the client, `useAuth()` the shared session state and the sign-in/sign-out functions. `App.vue` shows `LoginScreen.vue` until a user is signed in. New sign-ups are turned off in the Supabase dashboard, so only existing accounts can sign in. Redirect URLs must match the allow list there exactly, including the missing trailing slash.
 - **Test user.** The dev server shows a "Sign in as test user" button that uses the credentials from the git-ignored `.env` (see `.env.example`). The user lives in the real Supabase project, next to the real data. The code (`TestSignIn.vue`, `useTestSignIn()`) must stay behind `import.meta.env.DEV`, so that builds never contain the credentials.
+- **Type-checking.** TypeScript 7 checks `.vue` files itself through `@vue/content-mapper`, which replaces `vue-tsc`. It is still an alpha, so its version is pinned exactly. `tsc` only runs it with `--runExternalCode`. The mapper is configured in `tsconfig.vue.json`, which only the build uses, because oxlint reads `tsconfig.app.json` and does not support content mappers yet.
 - **PWA.** `vite-plugin-pwa` generates the manifest and service worker from `vite.config.ts`. `registerType: 'autoUpdate'` means open tabs reload by themselves after a new deploy, which can discard unsaved form input.
 - **Icons.** The files in `public/` other than `logo.svg` are generated and committed. The brand green `#15803d` is repeated in `public/logo.svg`, `pwa-assets.config.ts`, `vite.config.ts` and `index.html`.
 - **Deployment.** Every push to `main` goes live through `.github/workflows/deploy.yml` (GitHub Pages). The app is built for the root of the domain, so `therealironduck.github.io/tracka/` is not a working address.

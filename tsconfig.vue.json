@@ -1,0 +1,10 @@
+{
+  // Used by the build to type-check .vue files. Separate from tsconfig.app.json because oxlint
+  // reads that one and rejects content mappers until it supports --run-external-code:
+  // https://github.com/oxc-project/oxc/pull/31011
+  "extends": "./tsconfig.app.json",
+  "contentMappers": [{ "package": "@vue/content-mapper", "extensions": [".vue"] }],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vue.tsbuildinfo"
+  }
+}
