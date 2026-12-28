@@ -52,6 +52,19 @@ export async function signInWithGoogle() {
   return !error;
 }
 
+/** Development only. Callers check `import.meta.env.DEV`, so builds contain neither this nor the credentials. */
+export async function signInAsTestUser() {
+  authError.value = "";
+  const { error } = await supabase.auth.signInWithPassword({
+    email: import.meta.env.VITE_TEST_USER_EMAIL ?? "",
+    password: import.meta.env.VITE_TEST_USER_PASSWORD ?? "",
+  });
+  if (error) {
+    console.error(error);
+    authError.value = `Test sign-in failed: ${error.message}`;
+  }
+}
+
 /** Signs out on this device only. */
 export async function signOut() {
   authError.value = "";

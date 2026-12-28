@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { defineAsyncComponent, onMounted, onUnmounted, ref } from "vue";
 
 import { authError, signInWithGoogle } from "./auth";
+
+// The dynamic import keeps the whole component out of builds.
+const TestSignIn = import.meta.env.DEV
+  ? defineAsyncComponent(() => import("./TestSignIn.vue"))
+  : null;
 
 const redirecting = ref(false);
 
@@ -46,6 +51,8 @@ onUnmounted(() => window.removeEventListener("pageshow", reset));
       </svg>
       Sign in with Google
     </button>
+
+    <component :is="TestSignIn" v-if="TestSignIn" />
 
     <p v-if="authError" class="error" role="alert">{{ authError }}</p>
   </main>
