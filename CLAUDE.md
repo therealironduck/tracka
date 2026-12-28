@@ -1,0 +1,49 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Goal
+
+Tracka is a simple personal calorie tracker, live at https://tracka.jkniest.de. The core ideas:
+
+- Installable as a PWA on phone and desktop
+- Food logging with a barcode scanner, in the style of YAZIO
+- Sign-in with Google
+- Data stored centrally in Supabase
+
+## Status
+
+Done: Vite + Vue 3 + TypeScript shell with a placeholder start page and logo, PWA setup, automatic deployment.
+
+Next, in this order:
+
+1. Linters and similar tooling (none is set up yet, and there are no tests)
+2. Supabase with Google login: login screen, database tables, row-level security. The Supabase project and the Google OAuth client still have to be created by the user.
+3. Food logging and the barcode scanner
+
+## Commands
+
+Use bun, not npm. The version is pinned through `packageManager` in `package.json`, and CI uses the same one.
+
+```bash
+bun install
+bun run dev       # dev server on :5173, without a service worker
+bun run build     # type-check (vue-tsc) and build to dist/
+bun run preview   # serve the build on :4173, including the service worker
+bun run icons     # regenerate the PNG/ICO icons from public/logo.svg
+```
+
+PWA behaviour (install, offline, updates) can only be tested with `build` + `preview`, or on the live site.
+
+## Architecture
+
+- **No backend of our own.** The app is a static site, and the browser is meant to talk to Supabase directly. The repo and the shipped code are public, so only the Supabase URL and publishable key may appear in them. Row-level security on every table is what protects the data. The `service_role`/secret key and the Google client secret never belong here.
+- **PWA.** `vite-plugin-pwa` generates the manifest and service worker from `vite.config.ts`. `registerType: 'autoUpdate'` means open tabs reload by themselves after a new deploy, which can discard unsaved form input.
+- **Icons.** The files in `public/` other than `logo.svg` are generated and committed. The brand green `#15803d` is repeated in `public/logo.svg`, `pwa-assets.config.ts`, `vite.config.ts` and `index.html`.
+- **Deployment.** Every push to `main` goes live through `.github/workflows/deploy.yml` (GitHub Pages). The app is built for the root of the domain, so `therealironduck.github.io/tracka/` is not a working address.
+
+## Constraints for planned features
+
+- GitHub Pages has no URL rewrites. Client-side routes need hash URLs or a `404.html` copy of `index.html`, otherwise a reload returns 404.
+- Safari on iPhone lacks the native `BarcodeDetector` API, so the scanner needs a library. The camera requires HTTPS (or localhost).
+- Open Food Facts is the suggested source for product data by barcode. This is not decided yet.
