@@ -13,13 +13,12 @@ Tracka is a simple personal calorie tracker, live at https://tracka.jkniest.de. 
 
 ## Status
 
-Done: Vite + Vue 3 + TypeScript shell with a placeholder start page and logo, PWA setup, automatic deployment.
+Done: Vite + Vue 3 + TypeScript shell with a placeholder start page and logo, PWA setup, automatic deployment, oxlint and oxfmt, a workflow that runs lint, format check and build on every pull request. There are no tests yet.
 
 Next, in this order:
 
-1. Linters and similar tooling (none is set up yet, and there are no tests)
-2. Supabase with Google login: login screen, database tables, row-level security. The Supabase project and the Google OAuth client still have to be created by the user.
-3. Food logging and the barcode scanner
+1. Supabase with Google login: login screen, database tables, row-level security. The Supabase project and the Google OAuth client still have to be created by the user.
+2. Food logging and the barcode scanner
 
 ## Commands
 
@@ -31,6 +30,8 @@ bun run dev       # dev server on :5173, without a service worker
 bun run build     # type-check (vue-tsc) and build to dist/
 bun run preview   # serve the build on :4173, including the service worker
 bun run icons     # regenerate the PNG/ICO icons from public/logo.svg
+bun run lint      # oxlint, including type-aware rules (lint:fix applies fixes)
+bun run format    # format with oxfmt (format:check only reports)
 ```
 
 PWA behaviour (install, offline, updates) can only be tested with `build` + `preview`, or on the live site.
