@@ -9,7 +9,13 @@ export default defineConfig({
     vue(),
     tailwindcss(),
     VitePWA({
-      registerType: "autoUpdate",
+      // New versions wait until the user accepts them in UpdatePrompt.vue.
+      registerType: "prompt",
+      workbox: {
+        // Lets the very first service worker control the page that installed it. Without this, the
+        // next version would not wait for that page.
+        clientsClaim: true,
+      },
       includeAssets: ["favicon.ico", "logo.svg", "apple-touch-icon-180x180.png"],
       manifest: {
         id: "/",
